@@ -10,7 +10,7 @@ location:
     long: 5.7269
 courses:
     - name: Programmation fonctionnelle
-      url: https://ltpf.gricad-pages.univ-grenoble-alpes.fr/PF/index.html
+      url: https://ltpf.gricad-pages.univ-grenoble-alpes.fr/PF/index.html - [1 Client error: Timeout was reached]
       year: 2024
       teacher: Pierre Corbineau
 ---
