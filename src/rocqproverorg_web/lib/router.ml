@@ -30,7 +30,6 @@ let page_routes _t =
       Dream.get Url.learn_guides Handler.learn_guides;
       Dream.get Url.community Handler.community;
       Dream.get Url.consortium Handler.consortium;
-      Dream.get (Url.consortium_page ":id") (Handler.consortium_page Commit.hash);
       Dream.get Url.events Handler.events;
       Dream.get Url.changelog Handler.changelog;
       Dream.get (Url.changelog_entry ":id") Handler.changelog_entry;

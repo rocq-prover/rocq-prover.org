@@ -193,6 +193,12 @@ Layout.render
         <img class="h-8 hidden dark:inline" src="<%s Rocqproverorg_static.Asset.url "logos/darkmode/google.svg" %>" alt="Google"/>
         </a>
       </div>
+      <div class="mx-4 my-4 py-4 px-4">
+        <a href="https://theorem.dev">
+          <img class="h-8 dark:hidden" src="<%s Rocqproverorg_static.Asset.url "logos/lightmode/theorem.svg" %>" alt="Theorem"/>
+          <img class="h-8 hidden dark:inline" src="<%s Rocqproverorg_static.Asset.url "logos/darkmode/theorem.svg" %>" alt="Theorem"/>
+        </a>
+      </div>
     </div>
   </div>
 </div>
