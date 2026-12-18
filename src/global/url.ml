@@ -114,7 +114,6 @@ let learn_guides = "/docs/tools"
 let learn_platform = "/docs/platform-docs"
 let platform = "/platform"
 let platform_page name = platform ^ "/" ^ name
-let consortium_page name = consortium ^ "/" ^ name
 let tutorial name = "/docs/" ^ name
 let tutorial_search = "/docs/search"
 let opam_packaging = tutorial "opam-packaging"

@@ -1,74 +1,180 @@
-let render_sidebar
-~pages
-?current_page
-()
-=
-  let render_page_link ~title ~slug =
-    Sidebar.sidebar_link ~title ~href:(Url.consortium_page slug) ~current:(current_page = Some slug)
-  in
-  let render_page (page : Data.Consortium_page.t) = render_page_link ~title:page.short_title ~slug:page.slug ~tag:None in
-  let pages_by_category category =
-    pages |> List.filter (fun (x : Data.Consortium_page.t) -> x.category = category) |> List.map render_page |> String.concat "\n"
-  in
-  let categories =
-    let unique lst =
-      let rec unique' acc = function
-        | [] -> List.rev acc
-        | h::t -> unique' (if List.mem h acc then acc else h :: acc) t
-      in
-      unique' [] lst
-    in
-    pages |> List.map (fun (page : Data.Consortium_page.t) -> page.category) |> unique
-  in
-
-  <div class="flex flex-col gap-5">
-    <% categories |> List.iter (fun category -> %>
-      <%s! Sidebar.sidebar_link_group category
-        (
-          (if category = "Consortium" then Sidebar.sidebar_link ~current:(current_page = Some "consortium") ~title:"The Rocq Consortium" ~href:Url.consortium ~tag:None else "")
-            ^ pages_by_category category) %>
-    <% ); %>
+let render_consortium_member ?email ~name ~role ~github ~website () =
+  <div class="flex items-center gap-x-4 p-4 card dark:dark-card">
+    <a href="<%s website %>" class="shrink-0">
+      <img src="https://github.com/<%s github %>.png" alt="<%s name %>" class="h-24 w-24 rounded-full object-cover"/>
+    </a>
+    <div class="flex flex-col min-w-0 justify-center">
+      <a href="<%s website %>" class="text-title dark:text-dark-title text-xl font-semibold hover:text-primary dark:hover:text-dark-primary hover:underline"><%s name %></a>
+      <div class="text-sm text-content dark:text-dark-content mt-1"><%s role %></div>
+      <% (match email with
+        | Some email -> %>
+      <a href="mailto:<%s email %>" class="mt-2 inline-flex items-center gap-1.5 text-sm text-primary dark:text-dark-primary hover:underline">
+        <%s! Icons.email "h-4 w-4 shrink-0" %>
+        <span class="truncate"><%s email %></span>
+      </a>
+      <% | None -> () ); %>
+    </div>
   </div>
 
-let render
-~(pages : Data.Consortium_page.t list)
-=
-Consortium_layout.three_column_layout
+let render () =
+Layout.render
 ~title:"Rocq Consortium"
-~description:"The Rocq Consortium."
+~description:"The Rocq Consortium manages relations with academic and industrial partners and channels donations and grants into research and development on the Rocq Prover, its ecosystem, and the foundations of proof assistants."
 ~canonical:Url.consortium
-~left_sidebar_html:(Some((render_sidebar ~pages ~current_page:"consortium") ()))
-~right_sidebar_html:None
-~current:Overview
+~active_top_nav_item:Header.Consortium
 @@
-  <div class="prose prose-orange max-w-none dark:prose-invert">
-    <h1>Sustaining the evolution of Rocq while giving a voice to stakeholders</h1>
-    <p>
-    For many years, the development of Rocq has been supported and funded almost exclusively 
-    by French academic institutions, most notably Inria. But today, there are intensive Rocq users, 
-    and thus major stakeholders, in universities and companies all over the world.
+<div class="w-full border-b intro-section-simple dark:dark-intro-section-simple dark:border-dark-separator_30 py-14 lg:py-16">
+  <div class="container-fluid">
+    <h1 class="font-bold text-title dark:text-dark-title mb-4">The Rocq Consortium</h1>
+    <p class="text-lg leading-relaxed text-content dark:text-dark-content mb-4 lg:max-w-[85%]">
+      The Rocq Consortium is the organisation that manages relations between the Rocq ecosystem
+      and its academic and industrial partners. Hosted by
+      <a class="text-primary dark:text-dark-primary hover:underline" href="https://www.inria.fr/">Inria</a>
+      (the French national institute for research in digital science and technology), it provides a
+      dedicated structure for partnering with the Rocq community and supporting its ongoing work.
     </p>
-    <p>
-    The objective of the Consortium is to empower this community of users, whose research and 
-    development critically rely on the Rocq system. For these users, making sure that the system's 
-    maintenance is well funded is essential. They can do so by providing resources either as donations, 
-    Consortium membership or support service subscriptions. Furthermore, Consortium members and support 
-    service subscribers get a voice in the evolution of Rocq, by determining where some engineering resources are allocated.
-    </p>
-    <p>
-    To summarize, on the one hand, we wish to establish transparent ways of contributing financially 
-    and technically to the development of the system; on the other hand we wish to make sure that the 
-    most pressing needs of major stakeholders are addressed efficiently by providing a fantastic working 
-    environment to competent Rocq developers.
-    </p>
-    <p>
-    The Rocq Consortium is hosted by Inria (the French national institute for research in digital science and technology), 
-    the premier actor behind the development of the Rocq Prover.
-    </p>
-    <p>
-    President: Yannick Forster<br/>
-    Technical coordinator: Enrico Tassi<br/>
-    Bureau members: Matthieu Sozeau, Nicolas Tabareau
+    <p class="text-lg leading-relaxed text-content dark:text-dark-content lg:max-w-[85%]">
+      The Consortium receives donations, membership contributions, and grants to fund research
+      and development on the Rocq Prover, its ecosystem, and the foundations of proof assistants.
     </p>
   </div>
+</div>
+
+<div class="bg-background dark:bg-dark-background">
+  <div id="members" class="container-fluid py-14 border-b border-separator_20 dark:border-dark-separator_30">
+    <h2 class="font-bold text-title dark:text-dark-title mb-8">Current Members</h2>
+    <div class="flex flex-wrap items-start gap-x-12 gap-y-8">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-content dark:text-dark-content opacity-75 mb-4">
+          Platinum Members
+        </div>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="https://google.com" class="flex items-center justify-center px-6 py-5 rounded-2xl border border-separator_20 dark:border-dark-separator_30 bg-white dark:bg-dark-card hover:border-primary dark:hover:border-dark-primary transition-colors">
+            <img class="h-8 dark:hidden" src="<%s Rocqproverorg_static.Asset.url "logos/lightmode/google.svg" %>" alt="Google"/>
+            <img class="h-8 hidden dark:inline" src="<%s Rocqproverorg_static.Asset.url "logos/darkmode/google.svg" %>" alt="Google"/>
+          </a>
+          <a href="https://theorem.dev" class="flex items-center justify-center px-6 py-5 rounded-2xl border border-separator_20 dark:border-dark-separator_30 bg-white dark:bg-dark-card hover:border-primary dark:hover:border-dark-primary transition-colors">
+            <img class="h-8 dark:hidden" src="<%s Rocqproverorg_static.Asset.url "logos/lightmode/theorem.svg" %>" alt="Theorem"/>
+            <img class="h-8 hidden dark:inline" src="<%s Rocqproverorg_static.Asset.url "logos/darkmode/theorem.svg" %>" alt="Theorem"/>
+          </a>
+        </div>
+      </div>
+      <div class="md:pl-12 md:border-l md:border-separator_20 md:dark:border-dark-separator_30">
+        <div class="text-xs font-semibold uppercase tracking-wider text-content dark:text-dark-content opacity-75 mb-4">
+          Gold Members
+        </div>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="https://formalv.com" class="flex items-center justify-center px-6 py-5 rounded-2xl border border-separator_20 dark:border-dark-separator_30 bg-white dark:bg-dark-card hover:border-primary dark:hover:border-dark-primary transition-colors">
+            <img class="h-8 dark:hidden" src="<%s Rocqproverorg_static.Asset.url "logos/lightmode/formalv_logo.svg" %>" alt="Formal Vindication"/>
+            <img class="h-8 hidden dark:inline" src="<%s Rocqproverorg_static.Asset.url "logos/darkmode/formalv_logo.svg" %>" alt="Formal Vindication"/>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="partnering" class="container-fluid py-14 border-b border-separator_20 dark:border-dark-separator_30">
+    <div class="mb-10">
+      <h2 class="font-bold text-title dark:text-dark-title mb-3">Partnering with the Consortium</h2>
+      <p class="text-base text-content dark:text-dark-content leading-relaxed lg:max-w-[85%]">
+        Academic institutions, companies, and funding bodies can work with the Consortium through
+        annual memberships, grants, or donations.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="flex flex-col bg-white dark:bg-dark-card rounded-2xl border border-separator_20 dark:border-dark-separator_30 p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <%s! Icons.star "h-6 w-6 text-primary dark:text-dark-primary" %>
+          <p class="text-xl font-bold text-title dark:text-dark-title">Annual Membership</p>
+        </div>
+        <p class="text-content dark:text-dark-content text-base mb-5 leading-relaxed">
+          Members take part in the Consortium assembly and have a direct voice in setting engineering and research priorities.
+        </p>
+        <ul class="space-y-3 text-base text-content dark:text-dark-content mt-auto pt-4 border-t border-separator_20 dark:border-dark-separator_30">
+          <li>
+            <strong class="text-title dark:text-dark-title">Platinum — 50k€ / year</strong><br/>
+            <span class="text-sm">Three votes per ballot at the assembly</span>
+          </li>
+          <li>
+            <strong class="text-title dark:text-dark-title">Gold — 20k€ / year</strong><br/>
+            <span class="text-sm">One vote per ballot at the assembly</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col bg-white dark:bg-dark-card rounded-2xl border border-separator_20 dark:border-dark-separator_30 p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <%s! Icons.community "h-6 w-6 text-primary dark:text-dark-primary" %>
+          <p class="text-xl font-bold text-title dark:text-dark-title">Donations &amp; Grants</p>
+        </div>
+        <p class="text-content dark:text-dark-content text-base leading-relaxed">
+          In addition to annual membership, the Rocq Consortium can receive donations and grants of any amount to fund research and development on the Rocq Prover, its ecosystem, and the foundations of proof assistants.
+        </p>
+      </div>
+
+      <div class="flex flex-col bg-white dark:bg-dark-card rounded-2xl border border-separator_20 dark:border-dark-separator_30 p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <%s! Icons.email "h-6 w-6 text-primary dark:text-dark-primary" %>
+          <p class="text-xl font-bold text-title dark:text-dark-title">Get in Touch</p>
+        </div>
+        <p class="text-content dark:text-dark-content text-base mb-6 leading-relaxed">
+          Interested in becoming a member, making a donation, or discussing a grant or partnership? Write to us at:
+        </p>
+        <div class="mt-auto space-y-3">
+          <div class="font-mono text-sm text-title dark:text-dark-title select-all">
+            rocq-consortium@inria.fr
+          </div>
+          <a href="mailto:rocq-consortium@inria.fr" class="btn text-sm">
+            <span>Contact the Consortium</span>
+            <%s! Icons.arrow_small_right "h-4 w-4" %>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="organisation" class="container-fluid py-14">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">
+      <h2 class="font-bold text-title dark:text-dark-title">Organisation</h2>
+      <div class="flex flex-col items-start gap-1.5">
+        <span class="text-xs font-semibold uppercase tracking-wider text-content dark:text-dark-content opacity-75">
+          Hosted by
+        </span>
+        <a href="https://www.inria.fr/" aria-label="Inria" class="shrink-0">
+          <img class="h-8 block dark:hidden" src="<%s Rocqproverorg_static.Asset.url "logos/lightmode/inr_logo_rouge.svg" %>" alt="Inria"/>
+          <img class="h-8 hidden dark:block" src="<%s Rocqproverorg_static.Asset.url "logos/darkmode/inr_logo_blanc.svg" %>" alt="Inria"/>
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <%s! render_consortium_member
+        ~name:"Yannick Forster"
+        ~role:"President"
+        ~github:"yforster"
+        ~website:"https://yforster.de/"
+        ~email:"yannick.forster@inria.fr"
+        () %>
+      <%s! render_consortium_member
+        ~name:"Enrico Tassi"
+        ~role:"Technical coordinator"
+        ~github:"gares"
+        ~website:"https://www-sop.inria.fr/members/Enrico.Tassi/"
+        () %>
+      <%s! render_consortium_member
+        ~name:"Matthieu Sozeau"
+        ~role:"Bureau member"
+        ~github:"mattam82"
+        ~website:"https://sozeau.gitlabpages.inria.fr/www/"
+        () %>
+      <%s! render_consortium_member
+        ~name:"Nicolas Tabareau"
+        ~role:"Bureau member"
+        ~github:"tabareau"
+        ~website:"https://tabareau.fr/"
+        () %>
+    </div>
+  </div>
+</div>
 

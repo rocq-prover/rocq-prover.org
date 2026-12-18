@@ -701,15 +701,7 @@ let platform_page commit_hash req =
        ~canonical:(Url.platform_page page.slug) page)
 
 let consortium _req =
-  Dream.html (Rocqproverorg_frontend.consortium ~pages:Data.Consortium_page.all)
-
-let consortium_page commit_hash req =
-  let slug = Dream.param req "id" in
-  let</>? page = Data.Consortium_page.get_by_slug slug in
-  let pages = Data.Consortium_page.all in
-  Dream.html
-    (Rocqproverorg_frontend.consortium_page commit_hash ~pages
-       ~canonical:(Url.consortium_page page.slug) page)
+  Dream.html (Rocqproverorg_frontend.consortium ())
 
 
 let tutorial commit_hash req =

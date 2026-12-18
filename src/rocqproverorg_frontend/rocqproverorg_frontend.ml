@@ -43,7 +43,6 @@ let resources = Resources.render
 let success_story = Success_story.render
 let platform = Platform.render
 let platform_page = Tool_page.render
-let consortium_page = Consortium_page.render
 let tutorial = Tutorial.render
 let tutorial_search = Tutorial_search.render
 let conferences = Conferences.render

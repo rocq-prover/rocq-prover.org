@@ -27,7 +27,6 @@ let load_all () : Data_intf.All_data.t =
     changelog = Changelog_parser.all ();
     code_examples = Code_example_parser.all ();
     conferences = Conference_parser.all ();
-    consortium_pages = Consortium_page_parser.all ();
     events = Event_parser.all ();
     recurring_events = Event_parser.recurring_event_all ();
     exercises = Exercise_parser.all ();

@@ -126,6 +126,9 @@ let t =
        make ~permanent:true [ "/faq", "https://github.com/rocq-prover/rocq/wiki/The-Rocq-FAQ" ];
        make ~permanent:true [ "/faq.html", "https://github.com/rocq-prover/rocq/wiki/The-Rocq-FAQ" ];
        make ~permanent:true [ "/a-short-introduction-to-coq", "/docs/tour-of-rocq" ] ;
+       make ~permanent:true [ "/consortium/donation", "/consortium#partnering" ] ;
+       make ~permanent:true [ "/consortium/membership-and-donation", "/consortium#partnering" ] ;
+       make ~permanent:true [ "/consortium/membership", "/consortium#members" ] ;
        make ~permanent:false [ "/nix/math-comp", "https://github.com/math-comp/math-comp-nix/archive/v2.tar.gz" ] ;
        make ~permanent:false [ "/nix/toolbox", "https://github.com/rocq-community/coq-nix-toolbox/archive/master.tar.gz" ] ;
      ])
