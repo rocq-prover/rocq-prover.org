@@ -14,7 +14,7 @@ language:
   - japanese
 links:
   - description: Publisher's Book Website
-    uri: https://www.morikita.co.jp/books/mid/006241
+    uri: https://www.morikita.co.jp/books/mid/006241 - [503 Service Unavailable]
 difficulty: beginner
 pricing: paid
 ---
